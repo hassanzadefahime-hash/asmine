@@ -25,7 +25,7 @@ export default function contact() {
     <>
       <div className=" system " id="system">
         <div className="flex justify-center items-center h-screen flex-1  ">
-          <div className="flex flex-col h-full mt-85 items-center flex-1">
+          <div className="flex flex-col h-full mt-50 items-center flex-1">
             <div className="flex flex-col gap-8">
               <div
                 style={{ fontFamily: "arial" }}
@@ -36,8 +36,6 @@ export default function contact() {
                     <p className="text-6xl font-dancing font-bold text-shadow-lg/50 font-bold">
                       Let' s Talk
                     </p>
-
-                    {/* <p className="text-6xl font-dancing">Talk</p> */}
                     <div className="  bg-[url('/images/decoration/gol-contact-1.png')] w-[5vw] h-[5vw] bg-no-repeat bg-cover "></div>
                   </div>
                 </div>
@@ -65,7 +63,7 @@ export default function contact() {
                   <FaXTwitter className="text-2xl" />
                 </div>
               </div>
-              <div className="  bg-[url('/images/decoration/gol-contact-1.png')] w-[10vw] h-[10vw] bg-no-repeat bg-cover "></div>
+              <div className="  bg-[url('/images/decoration/gol-contact-1.png')] w-[7vw] h-[7vw] bg-no-repeat bg-cover "></div>
             </div>
           </div>
           <div className="relative flex flex-col justify-center items-center  h-full transform rotate-14 px-1">
