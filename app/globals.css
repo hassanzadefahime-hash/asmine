@@ -12,6 +12,9 @@
   font-family: var(--font-dancing);
 }
 
+.font-yekan{
+  font-family: var(--font-Yekan);
+}
 
 body{
   color: white;

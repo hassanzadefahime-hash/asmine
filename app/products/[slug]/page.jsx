@@ -4,6 +4,8 @@ import "./product.css";
 import { useState } from "react";
 import { arr } from "../../../data/projects";
 import ProjectArtwork from "@/components/products/ProjectArtwork";
+
+
 export default function BlogPostPage() {
   const { slug } = useParams();
 
@@ -36,12 +38,12 @@ export default function BlogPostPage() {
             </div>
           </div>
           <div className=" h-full w-1/3">
-            <div className="">
-              <span className="text-3xl text-shadow-lg/50 font-bold font-dancing flex items-end justify-center tracking-widest pb-5 pt-8">
+            
+              <span className="text-3xl text-shadow-lg/50 font-bold font-dancing flex items-end justify-center tracking-widest pb-2 pt-10">
                 {product.name}
               </span>
-            </div>
-            <div className=" flex justify-center items-center py-[1vw] h-[54vh] ">
+            
+            <div className=" flex justify-center items-center h-[54vh] ">
               <div className="h-full w-95 bg-cover rounded-3xl flex relative">
                 <div className="h-15/20 w-1/16 bg-[#351820] rounded-full shadow-xl/30 mt-4 duration-300 hover:h-17/20"></div>
                 <div className="h-17/20 w-1/16 bg-[#40202A] rounded-full shadow-xl/30 duration-300 hover:h-18/20"></div>
