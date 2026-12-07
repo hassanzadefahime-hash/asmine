@@ -13,6 +13,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactSchema } from "../contactSchema";
 import { toast } from "sonner";
+import { contactMobileSchema } from "../contactMobileSchema";
 
 export default function contact() {
   const [state, setState] = useState({ loading: [false, false, false] });
@@ -31,12 +32,25 @@ export default function contact() {
     handleSubmit,
     formState: { errors, isSubmitting },
     trigger,
-    getFieldState
+    getFieldState,
   } = useForm({
     resolver: zodResolver(contactSchema),
     mode: "onBlur",
     defaultValues: { name: "", email: "", message: "" },
   });
+
+  const {
+    register: registerMobile,
+    handleSubmit: handleSubmitMobile,
+    formState: { errors:errorsMobile, isSubmitting:isSubmittingMobile },
+    trigger: triggerMobile,
+    getFieldState: getFieldStateMobile,
+  } = useForm({
+    resolver: zodResolver(contactMobileSchema),
+    mode: "onBlur",
+    defaultValues: { firstName: "", emailMobile: "", messageMobile: "" },
+  });
+
   const onSubmit = async (data) => {
     toast.success("پیام شما با موفقیت ثبت شد.");
   };
@@ -47,13 +61,21 @@ export default function contact() {
     });
   };
 
-  const validateField = async (field)=>{
-    const isValid = await trigger(field)
+  const validateField = async (field) => {
+    const isValid = await trigger(field);
 
-    if(!isValid){
-      toast.error(getFieldState(field).error?.message)
+    if (!isValid) {
+      toast.error(getFieldState(field).error?.message);
     }
-  }
+  };
+
+  const validateMobileField = async (field) => {
+    const isValid = await triggerMobile(field);
+
+    if (!isValid) {
+      toast.error(getFieldStateMobile(field).error?.message);
+    }
+  };
   return (
     <>
       <form
@@ -112,7 +134,7 @@ export default function contact() {
                   {...register("name")}
                   className="h-full w-full z-20 rounded-full transform -rotate-14 px-2 text-white"
                   onClick={() => onchange(0)}
-                  onBlur={()=> validateField("name")}
+                  onBlur={() => validateField("name")}
                   style={{ fontFamily: "arial" }}
                 />
               </div>
@@ -147,7 +169,7 @@ export default function contact() {
                     {...register("email")}
                     className="h-full w-full z-20 rounded-full  px-2"
                     onClick={() => onchange(1)}
-                    onBlur={()=>validateField("email")}
+                    onBlur={() => validateField("email")}
                     style={{ fontFamily: "arial" }}
                   />
                 </div>
@@ -180,7 +202,7 @@ export default function contact() {
                   placeholder="Your message..."
                   {...register("message")}
                   onClick={() => onchange(2)}
-                  onBlur={()=>validateField("message")}
+                  onBlur={() => validateField("message")}
                   style={{ fontFamily: "arial" }}
                 />
               </div>
@@ -202,7 +224,12 @@ export default function contact() {
             </div>
             <div className="flex flex-col">
               <div className="w-[clamp(12vh,12vw,14vh)] aspect-square bg-[#90616E] shadow-circle  rounded-full flex items-center justify-center">
-                <button onClick={() => {onchange(3)}} type="submit">
+                <button
+                  onClick={() => {
+                    onchange(3);
+                  }}
+                  type="submit"
+                >
                   <div
                     className="w-[clamp(6vh,6vw,9vh)] transform -rotate-40 text-red-50 aspect-square bg-[#7D4F5D] shadow-box sha rounded-full flex justify-center items-center font-bold"
                     style={{ fontFamily: "arial" }}
@@ -232,7 +259,7 @@ export default function contact() {
         </div>
       </form>
 
-      <form className="mobile" id="mobile" onSubmit={handleSubmit(onSubmit, onInvalid)}>
+      <form className="mobile" id="mobile" onSubmit={handleSubmitMobile(onSubmit, onInvalid)}>
         <div className="flex flex-col justify-start items-center w-full h-screen mt-10">
           <div className="  flex  flex-col justify-center items-center">
             <div className="flex  items-cenetr  justify-center ">
@@ -245,8 +272,8 @@ export default function contact() {
                       placeholder="Email"
                       className="h-full w-full z-20 rounded-full px-1 rtl text-white"
                       onClick={() => onchange(0)}
-                      {...register("email")}
-                      onBlur={()=>validateField("email")}
+                      {...registerMobile("emailMobile")}
+                      onBlur={()=>validateMobileField("emailMobile")}
                     />
                   </div>
                   <svg
@@ -275,8 +302,8 @@ export default function contact() {
                       placeholder="Name"
                       className="h-full w-full z-20 rounded-full px-1 text-white   "
                       onClick={() => onchange(1)}
-                      {...register("name")}
-                      onBlur={()=>validateField("name")}
+                      {...registerMobile("firstName")}
+                      onBlur={() => validateMobileField("firstName")}
                       style={{ fontFamily: "arial" }}
                     />
                   </div>
@@ -310,8 +337,8 @@ export default function contact() {
                       placeholder="Message..."
                       className="h-full w-full z-20 rounded-full  px-1 rtl text-white   "
                       onClick={() => onchange(2)}
-                      {...register("message")}
-                      onBlur={()=>validateField("message")}
+                      {...registerMobile("messageMobile")}
+                      onBlur={() => validateMobileField("messageMobile")}
                       style={{ fontFamily: "arial" }}
                     />
                   </div>
@@ -336,7 +363,7 @@ export default function contact() {
                 <div className="flex flex-row items-center justify-start transform rotate-14  w-full">
                   <div className="w-[clamp(11vh,11vw,11vh)] aspect-square bg-[#895967] rounded-full -translate-y-1/3 flex justify-center items-center transform -rotate-14  shadow-circle">
                     <button
-                    type="submit"
+                      type="submit"
                       className="w-[clamp(7vh,7vw,7vh)] aspect-square bg-[#784B59] rounded-full flex justify-center items-center shadow-box"
                       style={{ fontFamily: "arial" }}
                     >

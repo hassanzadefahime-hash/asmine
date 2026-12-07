@@ -7,10 +7,7 @@ export const contactSchema = z.object({
     .min(3, "نام باید حداقل ۳ کاراکتر باشد")
     .max(20, "نام نباید بیشتر از ۲۰ کاراکتر باشد"),
 
-  email: z
-    .string()
-    .trim()
-    .email("ایمیل واردشده معتبر نیست"),
+  email: z.string().trim().email("ایمیل واردشده معتبر نیست"),
 
   message: z
     .string()
