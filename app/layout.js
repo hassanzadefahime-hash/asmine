@@ -13,7 +13,7 @@ const dancingScript = localFont({
 });
 
 const yekan = localFont({
-  src: "../public/font/yekan.ttf",
+  src: "../public/font/Yekan.ttf",
   variable: "--font-yekan",
   weight: "400",
   display: "swap",
