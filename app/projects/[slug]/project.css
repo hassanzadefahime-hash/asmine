@@ -1,0 +1,17 @@
+.system {
+  display: none;
+}
+
+.mobile {
+  display: flex;
+}
+
+@media (min-width: 900px) {
+  .system {
+    display: block;
+  }
+
+  .mobile {
+    display: none;
+  }
+}
